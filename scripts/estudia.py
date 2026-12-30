@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Radiografía de un video de referencia. uso: estudia.py <video> <carpeta>
 Saca: hojas de contacto, cortes, tempo, golpes, colores y volumen por segundo."""
-import sys,os,json,subprocess as sp,numpy as np
+import sys
+for _s in(sys.stdout,sys.stderr):_s.reconfigure(encoding='utf-8',errors='replace')
+import os,json,subprocess as sp,numpy as np
 V,O=os.path.abspath(sys.argv[1]),os.path.abspath(sys.argv[2]);os.makedirs(O,exist_ok=True)
 J=json.loads(sp.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',V],capture_output=True,text=True).stdout)
 v=next(s for s in J['streams'] if s['codec_type']=='video');au=any(s['codec_type']=='audio' for s in J['streams'])
 W,H=v['width'],v['height'];a,b=map(int,v['avg_frame_rate'].split('/'));fps=a/b;D=float(J['format']['duration'])
 paso=max(1,D/72)   # hasta 3 hojas de 24 cuadros, uno por segundo o más separado
-sp.run(['nice','ffmpeg','-v','error','-y','-threads','2','-i',V,'-vf',f'fps={max(1/paso,min(2,72/D)):.4f},scale=240:-2,tile=6x4:padding=4','-q:v','3',f'{O}/hoja_%02d.jpg'])
+sp.run(['ffmpeg','-v','error','-y','-threads','2','-i',V,'-vf',f'fps={max(1/paso,min(2,72/D)):.4f},scale=240:-2,tile=6x4:padding=4','-q:v','3',f'{O}/hoja_%02d.jpg'])
 w=96;h=max(2,round(w*H/W/2)*2);R=12
-raw=sp.run(['nice','ffmpeg','-v','error','-threads','2','-i',V,'-vf',f'fps={R},scale={w}:{h}','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True).stdout
+raw=sp.run(['ffmpeg','-v','error','-threads','2','-i',V,'-vf',f'fps={R},scale={w}:{h}','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True).stdout
 F=np.frombuffer(raw,np.uint8).reshape(-1,h,w,3).astype(np.float32)
 mov=np.abs(np.diff(F,axis=0)).mean((1,2,3));tm=(np.arange(len(mov))+1)/R
 hist=np.stack([np.histogramdd(f.reshape(-1,3),bins=(4,4,4),range=((0,256),)*3)[0].ravel() for f in F]);dh=np.abs(np.diff(hist,axis=0)).sum(1)/(2*w*h)
@@ -28,4 +30,4 @@ if au:
         B=np.arange(70,180.5,.5);val=lambda z:sum(np.interp(k*rr*60/z,np.arange(len(ac)),ac) for k in(1,2,4))*np.exp(-.5*(np.log2(z/115)/.6)**2)
         r['bpm']=float(max(B,key=val));r['bpm_nota']='confirmar contra golpes_s: puede ser el doble o la mitad'
     r['volumen_por_seg_dB']=[int(round(20*np.log10(np.sqrt((x[i*sr:(i+1)*sr]**2).mean())+1e-6))) for i in range(int(D))]
-json.dump(r,open(f'{O}/radiografia.json','w'),ensure_ascii=False,indent=1);print(json.dumps(r,ensure_ascii=False,indent=1));print('Mirar:',O+'/hoja_*.jpg')
+json.dump(r,open(f'{O}/radiografia.json','w',encoding='utf-8'),ensure_ascii=False,indent=1);print(json.dumps(r,ensure_ascii=False,indent=1));print('Mirar:',O+'/hoja_*.jpg')

@@ -12,7 +12,7 @@ Al final hazme el video de ejemplo y ábrelo.
 ```
 
 ## Qué está probado
-- El video de ejemplo: probado en Mac. En Windows, sin probar.
+- El video de ejemplo: probado en Mac. Está escrito para correr también en Windows y Linux, pero ahí todavía no se ha probado; si algo falla, abre un issue.
 - `colab/animar.py`: usa una receta ya probada en GPU L4; este cuaderno todavía no se ha corrido completo.
 
 ## Proyectos en los que se apoya
