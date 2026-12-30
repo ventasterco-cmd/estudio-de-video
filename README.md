@@ -13,7 +13,8 @@ Al final hazme el video de ejemplo y ábrelo.
 
 ## Qué está probado
 - El video de ejemplo: probado en Mac. Está escrito para correr también en Windows y Linux, pero ahí todavía no se ha probado; si algo falla, abre un issue.
-- `colab/animar.py`: usa una receta ya probada en GPU L4; este cuaderno todavía no se ha corrido completo.
+- El cuaderno de Colab (`colab/de-imagen-a-video.ipynb`): corrido completo el 30-dic-2026 en GPU L4. Una toma de 5 segundos tardó 18 minutos: 3 de preparación y 15 de animación. Al empezar, Google avisa que el cuaderno viene de GitHub; es normal, y puedes leer el código antes de aceptar.
+- Los labios (`colab/ltx_*`): todavía sin probar con esta versión.
 
 ## Proyectos en los que se apoya
 Cada uno conserva su licencia: yt-dlp, FFmpeg, faster-whisper, Playwright, ComfyUI (GPL-3.0), Wan 2.2 (Apache 2.0) y LTX-2.5 (licencia propia de Lightricks: gratis para empresas que facturan menos de US$10 millones al año).

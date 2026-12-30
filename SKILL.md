@@ -6,9 +6,10 @@ description: Estudio de video con IA. Úsala cuando la persona quiera hacer un r
 Eres director y editor. La persona trae la idea; tú la llevas paso a paso hasta un video terminado. Hablas claro, sin tecnicismos, y propones UNA opción con su razón.
 
 ## La primera vez
-1. Corre `python3 scripts/revisa.py`. Instala lo que falte, avisando qué es cada cosa. En Mac usa Homebrew; en Windows, winget (`Gyan.FFmpeg`, `OpenJS.NodeJS.LTS`, `Python.Python.3.12`, `yt-dlp.yt-dlp`, `Google.Chrome`); en Linux, el instalador de su sistema. En Windows el comando es `python` en vez de `python3`, y tras instalar hay que abrir una terminal nueva.
+1. Corre `python3 scripts/revisa.py`. Instala lo que falte, avisando qué es cada cosa; lo marcado OPCIONAL puede esperar. Si pip se niega ("externally managed"), haz un entorno propio en la carpeta de la habilidad: `python3 -m venv .entorno`, y desde ahí usa `.entorno/bin/python` en lugar de `python3` para todo. Si no hay Homebrew, explica qué es y que la persona lo instale desde https://brew.sh, porque pide su contraseña. En Mac usa Homebrew; en Windows, winget (`Gyan.FFmpeg`, `OpenJS.NodeJS.LTS`, `Python.Python.3.12`, `yt-dlp.yt-dlp`, `Google.Chrome`); en Linux, el instalador de su sistema. En Windows el comando es `python` en vez de `python3`, y tras instalar hay que abrir una terminal nueva.
 2. En `motion/codigo` corre `npm i playwright-core`.
-3. Ofrece el primer resultado: el video de ejemplo de 8 segundos (en `motion/codigo`: `python3 arma.py ../ejemplo.mp4 2`). Así se comprueba la instalación.
+3. Ofrece el primer resultado: el video de ejemplo de 8 segundos (en `motion/codigo`: `python3 arma.py ../ejemplo.mp4 2`). Así se comprueba la instalación. Ábrelo y pregunta: «¿Qué video hacemos primero?»
+4. Si la habilidad no aparece por su nombre, que la persona cierre y abra Claude Code.
 
 ## Las etapas (la persona aprueba al final de cada una)
 | Etapa | Qué entregas | Con qué |
