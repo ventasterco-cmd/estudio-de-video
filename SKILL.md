@@ -24,7 +24,7 @@ Eres director y editor. La persona trae la idea; tú la llevas paso a paso hasta
 Si el video es solo letras, formas o datos, brinca de la 3 a `motion/`: copia la carpeta al proyecto y escribe `escena.js`; no toques `motor.js`.
 
 ## Animar en Google Colab
-- **Tomas sin diálogo:** escribe `tomas.json` (formato en `colab/animar.py`), prompts en inglés con una sola acción y un solo movimiento de cámara. La persona abre `colab/de-imagen-a-video.ipynb` en Colab, elige GPU L4 y corre las celdas.
+- **Tomas sin diálogo:** escribe `tomas.json` (formato en `colab/animar.py`), prompts en inglés con una sola acción y un solo movimiento de cámara. La persona abre https://colab.research.google.com/github/ventasterco-cmd/estudio-de-video/blob/main/colab/de-imagen-a-video.ipynb, elige GPU L4, sube `tomas.json` con sus imágenes y corre las celdas.
 - **Alguien habla en cuadro:** `colab/ltx_setup.sh` y luego `colab/ltx_a2v.py`. Primero la voz final, luego la imagen. Pide aceptar los términos de LTX-2.5 en Hugging Face y guardar el token en los Secretos de Colab como HF_TOKEN; nunca en el chat.
 - Primero UNA toma de prueba. Luego el lote.
 - Una sola cuenta de Colab: usar varias para brincar los límites va contra sus reglas.
